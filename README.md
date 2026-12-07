@@ -259,7 +259,7 @@ This project is for educational and research purposes only.
 
 🔥 Conclusion
 
-This project demonstrates how AI + Machine Learning can effectively detect financial fraud in modern digital payment systems with accuracy, explainability, and scalability.
+This project demonstrates how AI + Machine Learning can effectively detect financial fraud in modern digital payment systems with accu3racy, explainability, and scalability.
 
 🎉 Congratulations
 
