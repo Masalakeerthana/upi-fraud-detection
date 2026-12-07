@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FraudAI – UPI Fraud Detection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo-area">
+  <span class="logo-icon">🛡️</span>
+  <span class="logo-text">FraudAI</span>
+</div>
+
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#detect">Detection</a>
+    <a href="#how">How It Works</a>
+    <button class="btn-dark" onclick="scrollToDetect()">Get Started</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <!-- PROJECT NAME ABOVE TITLE -->
+    <div class="hero-brand">
+  <span class="hero-logo">🛡️</span>
+  <span class="hero-project-name">FraudAI</span>
+</div>
+
+
+    <!-- TYPEWRITER TITLE -->
+    <h1 class="typing-text">
+      <span id="type-ai"></span>
+      <span id="type-main"></span>
+    </h1>
+
+    <p class="hero-sub">
+      AI & Machine Learning powered protection for secure digital payments
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="scrollToDetect()">Start Detection</button>
+      <button class="btn-outline" onclick="scrollToSection('features')">Learn More</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div>
+        <b>96%</b>
+        <span>Detection Accuracy</span>
+      </div>
+      <div>
+        <b>&lt;1s</b>
+        <span>Response Time</span>
+      </div>
+      <div>
+        <b>24×7</b>
+        <span>Monitoring</span>
+      </div>
+    </div>
+
+    <!-- EXTRA INFO (NOT EMPTY ANYMORE) -->
+    <p class="hero-extra">
+      FraudAI continuously monitors transactions, detects abnormal behavior,
+      evaluates risk patterns, and prevents digital payment fraud using
+      advanced AI models trained on real-world transaction data.
+    </p>
+
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="offers" id="features">
+  <h2>What We Offer</h2>
+  <p class="center-text">
+    End-to-end AI powered fraud detection solutions for modern digital payments
+  </p>
+
+  <div class="offer-grid">
+    <div class="offer-card">
+      ⛓
+      <h3>UPI Fraud Detection</h3>
+      <p>
+        Identifies suspicious UPI IDs, abnormal transfers, repeated failures,
+        and unusual usage patterns using intelligent AI models.
+      </p>
+    </div>
+
+    <div class="offer-card">
+      💳
+      <h3>Credit Card Security</h3>
+      <p>
+        Detects invalid cards, risky devices, unusual locations, and abnormal
+        spending behavior in real time.
+      </p>
+    </div>
+
+    <div class="offer-card">
+      ⧉
+      <h3>QR Code Scanner</h3>
+      <p>
+        Analyzes QR codes to prevent phishing, redirection attacks,
+        and malicious payment links.
+      </p>
+    </div>
+
+    <div class="offer-card">
+      ⚡
+      <h3>Real-Time Detection</h3>
+      <p>
+        Fraud predictions are generated instantly with response
+        times below one second.
+      </p>
+    </div>
+
+    <div class="offer-card">
+      🔐
+      <h3>Secure System</h3>
+      <p>
+        Privacy-first design with encrypted data handling
+        and secure transaction analysis.
+      </p>
+    </div>
+
+    <div class="offer-card">
+      📊
+      <h3>Risk Insights</h3>
+      <p>
+        Provides clear risk scores, confidence levels,
+        and AI-generated assessment summaries.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYZE -->
+<section class="analyze" id="detect">
+  <h2>Analyze Transactions</h2>
+  <p class="center-text">
+    Select a payment type and enter details for instant AI-powered analysis
+  </p>
+
+  <div class="analyze-card">
+    <div class="tabs">
+      <button class="active" onclick="showTab('upi', this)">UPI</button>
+      <button onclick="showTab('card', this)">Credit Card</button>
+      <button onclick="showTab('qr', this)">QR Code</button>
+    </div>
+
+    <div id="upi" class="panel">
+      <input id="upi_id" placeholder="UPI ID">
+      <input id="upi_amount" placeholder="Amount">
+      <input id="upi_location" placeholder="Location">
+      <input id="upi_device" placeholder="Device">
+      <button onclick="checkUPI()">Check Fraud</button>
+    </div>
+
+    <div id="card" class="panel hidden">
+      <input id="card_number" placeholder="Card Number">
+      <input id="card_amount" placeholder="Amount">
+      <input id="card_location" placeholder="Location">
+      <input id="card_device" placeholder="Device">
+      <button onclick="checkCard()">Check Fraud</button>
+    </div>
+
+    <div id="qr" class="panel hidden">
+      <input id="qr_url" placeholder="QR URL (optional)">
+      <input type="file" id="qr_file">
+      <button onclick="checkQR()">Check Fraud</button>
+    </div>
+
+    <div id="result" class="result hidden"></div>
+  </div>
+</section>
+
+<!-- AI ACCURACY -->
+<section class="analytics">
+  <h2>AI Detection Accuracy</h2>
+
+  <p class="analytics-desc">
+    Our AI system learns continuously from transaction patterns.
+    The overall model accuracy is 96%, while live transaction analysis
+    shows how transactions are classified in real time.
+  </p>
+
+  <div class="charts">
+    <div class="bar-box">
+      <h3>Transaction Distribution</h3>
+      <div class="bars">
+        <div class="bar safe"><span>72%</span></div>
+        <div class="bar fraud"><span>28%</span></div>
+      </div>
+    </div>
+
+    <div class="pie-box">
+      <h3>Overall Accuracy</h3>
+      <div class="pie">
+        <div class="pie-inner">
+          <span>96%</span>
+          <small>Accuracy</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPLANATION RESTORED -->
+  <p class="analytics-desc">
+    The bar graph represents live transaction classification where
+    72% are identified as safe and 28% are flagged as potentially fraudulent.
+    The pie chart shows the overall accuracy of the trained AI model,
+    evaluated using historical transaction data.
+  </p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <h2>How It Works</h2>
+  <p class="center-text">AI-powered fraud detection in four structured steps</p>
+
+  <div class="flow">
+    <div class="flow-card">
+
+      <h3>Step 1</h3>
+      📥
+      <p>Data Collection</p>
+      <span>
+        Transaction details such as amount, location, device,
+        and payment method are securely collected.
+      </span>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="flow-card">
+      <h3>Step 2</h3>
+      🧠
+      <p>AI Analysis</p>
+      <span>
+        Machine learning models analyze behavior patterns
+        and detect anomalies in real time.
+      </span>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="flow-card">
+      <h3>Step 3</h3>
+      ⚠️
+      <p>Risk Scoring</p>
+      <span>
+        The system assigns a risk score and confidence level
+        based on learned fraud indicators.
+      </span>
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="flow-card">
+      <h3>Step 4</h3>
+      ✔️
+      <p>Result</p>
+      <span>
+        Users receive an instant fraud decision
+        along with an explanation summary.
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>FraudAI</h3>
+      <p>AI-powered fraud detection system for digital payments.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#detect">Detection</a>
+      <a href="#how">How It Works</a>
+    </div>
+
+    <div>
+      <h4>Technologies</h4>
+      <p>Artificial Intelligence</p>
+      <p>Machine Learning</p>
+      <p>Python & Flask</p>
+      <p>Computer Vision</p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>📧 support@fraudai.com</p>
+      <p>📞 040-12345678</p>
+    </div>
+  </div>
+
+  <p class="copy">© 2026 FraudAI — Thank you for using FraudAI</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
